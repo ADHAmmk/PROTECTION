@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050d17">
+  <meta name="description" content="PROTECTION - Smart Road Accident Detection and Emergency Alert System">
+  <title>PROTECTION | Smart Road Emergency System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow glow-one" aria-hidden="true"></div>
+  <div class="bg-glow glow-two" aria-hidden="true"></div>
+  <div class="bg-glow glow-three" aria-hidden="true"></div>
+
+  <header class="header" id="siteHeader">
+    <a class="logo" href="#home">
+      <img class="logo-icon" src="1.png" alt="PROTECTION Logo">
+      <span>PROTECTION<small>SMART ROAD EMERGENCY SYSTEM</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#about" data-ar="عن المشروع" data-en="About">عن المشروع</a>
+      <a href="#how" data-ar="كيف يعمل؟" data-en="How it works">كيف يعمل؟</a>
+      <a href="#devices" data-ar="الأجهزة" data-en="Hardware">الأجهزة</a>
+      <a href="#architecture" data-ar="مخطط النظام" data-en="System diagram">مخطط النظام</a>
+      <a href="#safety" data-ar="الأمان" data-en="Safety">الأمان</a>
+      <a href="https://technological-adham.vercel.app/" target="_blank" rel="noopener noreferrer" class="nav-cta" data-ar="إنشاء المواقع" data-en="Web Studio">إنشاء المواقع</a>
+    </nav>
+    <div class="header-actions">
+      <button class="language" id="languageBtn" type="button">EN <span>↗</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-text reveal">
+        <div class="eyebrow"><i></i><span data-ar="حل ذكي للاستجابة لحوادث الطرق" data-en="SMART ROAD ACCIDENT RESPONSE">حل ذكي للاستجابة لحوادث الطرق</span></div>
+        <h1>
+          <span data-ar="لحظة واحدة قد" data-en="One press can">لحظة واحدة قد</span>
+          <br>
+          <em data-ar="تنقذ حياة." data-en="save a life.">تنقذ حياة.</em>
+        </h1>
+        <p data-ar="PROTECTION نظام استغاثة ذكي يتم تركيبه على أعمدة الطرق. عند وقوع حادث، يضغط أي شخص على زر الطوارئ، فيضيء العمود التحذيري، ويحدد النظام موقع الحادث ويرسل بلاغًا إلى جهة الاستجابة." data-en="PROTECTION is a smart emergency system installed on roadside poles. When an accident happens, anyone can press the SOS button. The warning beacon lights up, the system locates the incident and sends an alert to the configured response contact.">PROTECTION نظام استغاثة ذكي يتم تركيبه على أعمدة الطرق. عند وقوع حادث، يضغط أي شخص على زر الطوارئ، فيضيء العمود التحذيري، ويحدد النظام موقع الحادث ويرسل بلاغًا إلى جهة الاستجابة.</p>
+        <div class="hero-actions">
+          <a href="#how" class="btn primary">
+            <span data-ar="اكتشف طريقة العمل" data-en="Discover how it works">اكتشف طريقة العمل</span>
+            <b>↙</b>
+          </a>
+          <button type="button" class="btn sos-demo-btn" id="sosDemoBtn">
+            <span class="pulse-dot"></span>
+            <span data-ar="جرّب محاكاة SOS" data-en="Test SOS Simulation">جرّب محاكاة SOS</span>
+          </button>
+          <a href="#devices" class="btn secondary" data-ar="الأجهزة المستخدمة" data-en="Explore hardware">الأجهزة المستخدمة</a>
+        </div>
+        <div class="hero-metrics">
+          <div>
+            <strong>SOS</strong>
+            <small data-ar="زر استغاثة فوري" data-en="Instant emergency button">زر استغاثة فوري</small>
+          </div>
+          <span aria-hidden="true"></span>
+          <div>
+            <strong>GPS</strong>
+            <small data-ar="تحديد الموقع بدقة" data-en="Accurate location tracking">تحديد الموقع بدقة</small>
+          </div>
+          <span aria-hidden="true"></span>
+          <div>
+            <strong>24/7</strong>
+            <small data-ar="استعداد دائم بالطاقة الشمسية" data-en="Always-on solar readiness">استعداد دائم بالطاقة الشمسية</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-art reveal" id="heroArt">
+        <div class="radar-ring ring-a" aria-hidden="true"></div>
+        <div class="radar-ring ring-b" aria-hidden="true"></div>
+        <div class="status-chip chip-live">
+          <i></i>
+          <span id="liveChipText" data-ar="نظام الاستغاثة جاهز" data-en="SOS SYSTEM READY">نظام الاستغاثة جاهز</span>
+        </div>
+
+        <div class="road-illustration">
+          <div class="skyline" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="road" aria-hidden="true">
+            <div class="road-dash"></div>
+            <div class="road-dash"></div>
+            <div class="road-dash"></div>
+          </div>
+          <div class="smart-pole">
+            <div class="beacon-light"></div>
+            <div class="pole-cap"></div>
+            <button type="button" class="pole-box" id="poleSosTrigger" title="اضغط لمحاكاة زر الطوارئ">
+              <b>SOS</b>
+              <i></i>
+              <small>PRESS</small>
+            </button>
+            <div class="pole-stick"></div>
+            <div class="pole-foot"></div>
+          </div>
+          <div class="light-rays" aria-hidden="true"></div>
+          <div class="location-pin" aria-hidden="true">⌖</div>
+          <div class="signal-wave wave-one" aria-hidden="true"></div>
+          <div class="signal-wave wave-two" aria-hidden="true"></div>
+        </div>
+
+        <div class="status-chip chip-gps">
+          <span class="mini-pin">⌖</span>
+          <div>
+            <strong>GPS</strong>
+            <small id="gpsChipText" data-ar="موقع الحادث" data-en="Incident location">موقع الحادث</small>
+          </div>
+        </div>
+        <div class="status-chip chip-alert">
+          <span class="mini-alert">!</span>
+          <div>
+            <strong>EMERGENCY</strong>
+            <small id="alertChipText" data-ar="إشارة استغاثة" data-en="SOS signal">إشارة استغاثة</small>
+          </div>
+        </div>
+        <div class="art-caption" data-ar="تصور تفاعلي لعمود PROTECTION — اضغط على زر SOS للتجربة" data-en="Interactive PROTECTION pole concept — click SOS to simulate">تصور تفاعلي لعمود PROTECTION — اضغط على زر SOS للتجربة</div>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="Highlights">
+      <div class="section ticker-inner">
+        <span class="ticker-brand">PROTECTION</span>
+        <p data-ar="اكتشاف أسرع • تنبيه فوري • موقع أكثر دقة • استجابة أفضل" data-en="FASTER DETECTION • INSTANT ALERT • ACCURATE LOCATION • BETTER RESPONSE">اكتشاف أسرع • تنبيه فوري • موقع أكثر دقة • استجابة أفضل</p>
+        <span class="ticker-code">ROAD SAFETY / 01</span>
+      </div>
+    </section>
+
+    <section class="section content-section" id="about">
+      <div class="section-title reveal">
+        <div>
+          <label>01 / THE IDEA</label>
+          <h2 data-ar="ما هو مشروع PROTECTION؟" data-en="What is PROTECTION?">ما هو مشروع PROTECTION؟</h2>
+        </div>
+        <p data-ar="نحوّل أعمدة الطرق إلى نقاط استغاثة ذكية تساعد على سرعة الإبلاغ عن الحوادث وتحديد مكانها." data-en="Turning roadside poles into smart emergency points that help report accidents faster and identify their location.">نحوّل أعمدة الطرق إلى نقاط استغاثة ذكية تساعد على سرعة الإبلاغ عن الحوادث وتحديد مكانها.</p>
+      </div>
+
+      <div class="idea-grid">
+        <article class="idea-card main-idea reveal">
+          <div class="icon-box">✳</div>
+          <span class="card-label" data-ar="الفكرة الأساسية" data-en="THE CORE IDEA">الفكرة الأساسية</span>
+          <h3 data-ar="عمود طريق يتحول إلى نقطة إنقاذ" data-en="A roadside pole becomes an emergency point">عمود طريق يتحول إلى نقطة إنقاذ</h3>
+          <p data-ar="يتم تثبيت وحدة إلكترونية على أعمدة مختارة بالطرق. تحتوي الوحدة على زر استغاثة واضح، ووحدة اتصال لاسلكي، ونظام تحديد موقع، ولمبة تحذيرية أعلى العمود. عند الضغط على الزر تبدأ سلسلة إجراءات تلقائية لإظهار مكان الحادث وإرسال التنبيه." data-en="An electronic unit is installed on selected roadside poles. It includes a visible SOS button, wireless communication, location tracking and a warning beacon at the top. Pressing the button starts an automatic sequence to signal the incident and send its location.">يتم تثبيت وحدة إلكترونية على أعمدة مختارة بالطرق. تحتوي الوحدة على زر استغاثة واضح، ووحدة اتصال لاسلكي، ونظام تحديد موقع، ولمبة تحذيرية أعلى العمود. عند الضغط على الزر تبدأ سلسلة إجراءات تلقائية لإظهار مكان الحادث وإرسال التنبيه.</p>
+          <div class="tags">
+            <span>SMART POLE</span>
+            <span>GPS</span>
+            <span>WIRELESS</span>
+            <span>SOS</span>
+          </div>
+        </article>
+
+        <article class="idea-card reveal">
+          <div class="number">01</div>
+          <div class="small-icon">⚠</div>
+          <h3 data-ar="المشكلة" data-en="The problem">المشكلة</h3>
+          <p data-ar="قد لا يستطيع المصاب الاتصال أو وصف موقع الحادث، وقد يتأخر وصول البلاغ إلى الجهات المختصة." data-en="An injured person may be unable to call or describe the location, delaying the emergency report.">قد لا يستطيع المصاب الاتصال أو وصف موقع الحادث، وقد يتأخر وصول البلاغ إلى الجهات المختصة.</p>
+        </article>
+
+        <article class="idea-card reveal">
+          <div class="number">02</div>
+          <div class="small-icon green">✓</div>
+          <h3 data-ar="الحل" data-en="The solution">الحل</h3>
+          <p data-ar="زر قريب من مستخدمي الطريق يرسل إشارة استغاثة، يشغل لمبة العمود، ويرسل إحداثيات الموقع إلى جهة الاستجابة." data-en="An accessible roadside button sends an SOS signal, activates the pole beacon and shares GPS coordinates with the response contact.">زر قريب من مستخدمي الطريق يرسل إشارة استغاثة، يشغل لمبة العمود، ويرسل إحداثيات الموقع إلى جهة الاستجابة.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="dark-section" id="how">
+      <div class="section content-section">
+        <div class="section-title reveal">
+          <div>
+            <label>02 / HOW IT WORKS</label>
+            <h2 data-ar="رحلة الاستغاثة في ثوانٍ" data-en="The emergency sequence">رحلة الاستغاثة في ثوانٍ</h2>
+          </div>
+          <p data-ar="هذه هي الخطوات المقترحة منذ ضغط زر الطوارئ وحتى وصول بيانات الحادث." data-en="The proposed sequence from pressing the emergency button to sending the incident details.">هذه هي الخطوات المقترحة منذ ضغط زر الطوارئ وحتى وصول بيانات الحادث.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="reveal">
+            <b>01</b>
+            <div class="timeline-icon">●</div>
+            <h3 data-ar="ضغط زر SOS" data-en="Press SOS">ضغط زر SOS</h3>
+            <p data-ar="شاهد الحادث أو أحد الموجودين يضغط على زر الاستغاثة المثبت بالعمود." data-en="A witness or nearby person presses the emergency button on the pole.">شاهد الحادث أو أحد الموجودين يضغط على زر الاستغاثة المثبت بالعمود.</p>
+          </article>
+          <article class="reveal">
+            <b>02</b>
+            <div class="timeline-icon">⌁</div>
+            <h3 data-ar="إرسال الإشارة لاسلكيًا" data-en="Wireless signal">إرسال الإشارة لاسلكيًا</h3>
+            <p data-ar="وحدة الاتصال ترسل إشارة إلى وحدة التحكم أو المستقبل الموجود عند العمود." data-en="The wireless module sends a signal to the controller or receiver associated with the pole.">وحدة الاتصال ترسل إشارة إلى وحدة التحكم أو المستقبل الموجود عند العمود.</p>
+          </article>
+          <article class="reveal">
+            <b>03</b>
+            <div class="timeline-icon">✦</div>
+            <h3 data-ar="إضاءة العمود" data-en="Beacon activation">إضاءة العمود</h3>
+            <p data-ar="وحدة التحكم تشغل اللمبة التحذيرية أعلى العمود تلقائيًا لتوضيح وجود حالة طوارئ." data-en="The controller automatically turns on the warning beacon at the top of the pole.">وحدة التحكم تشغل اللمبة التحذيرية أعلى العمود تلقائيًا لتوضيح وجود حالة طوارئ.</p>
+          </article>
+          <article class="reveal">
+            <b>04</b>
+            <div class="timeline-icon">⌖</div>
+            <h3 data-ar="تحديد موقع الحادث" data-en="Get GPS location">تحديد موقع الحادث</h3>
+            <p data-ar="وحدة GPS توفر إحداثيات الموقع، ويمكن إرفاقها برسالة البلاغ." data-en="The GPS module provides coordinates that can be attached to the emergency alert.">وحدة GPS توفر إحداثيات الموقع، ويمكن إرفاقها برسالة البلاغ.</p>
+          </article>
+          <article class="reveal">
+            <b>05</b>
+            <div class="timeline-icon">↗</div>
+            <h3 data-ar="إرسال البلاغ" data-en="Send the alert">إرسال البلاغ</h3>
+            <p data-ar="وحدة GSM ترسل رسالة أو تجري اتصالًا بالرقم الذي تم ضبطه مسبقًا، مع بيانات الموقع." data-en="The GSM module sends an SMS or places a call to a preconfigured number with available location details.">وحدة GSM ترسل رسالة أو تجري اتصالًا بالرقم الذي تم ضبطه مسبقًا، مع بيانات الموقع.</p>
+          </article>
+        </div>
+
+        <div class="notice reveal">
+          <b>ⓘ</b>
+          <p data-ar="مهم: إرسال بلاغ تلقائي إلى رقم الشرطة الرسمي يحتاج تنسيقًا وموافقة من الجهة المختصة. في النموذج الأولي نستخدم رقم اختبار أو رقم جهة اتصال مخصصًا، ولا نرسل بلاغات تجريبية إلى أرقام الطوارئ الحقيقية." data-en="Important: Automated alerts to an official police number require coordination and approval from the relevant authority. For a prototype, use a test number or designated contact; never send test alerts to real emergency lines.">مهم: إرسال بلاغ تلقائي إلى رقم الشرطة الرسمي يحتاج تنسيقًا وموافقة من الجهة المختصة. في النموذج الأولي نستخدم رقم اختبار أو رقم جهة اتصال مخصصًا، ولا نرسل بلاغات تجريبية إلى أرقام الطوارئ الحقيقية.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section content-section" id="devices">
+      <div class="section-title reveal">
+        <div>
+          <label>03 / HARDWARE COMPONENTS</label>
+          <h2 data-ar="الأجهزة والأدوات المطلوبة" data-en="Hardware & components">الأجهزة والأدوات المطلوبة</h2>
+        </div>
+        <p data-ar="المكونات المقترحة لبناء نموذج أولي عملي. يمكن تعديل الاختيارات حسب الميزانية وطريقة توزيع الأعمدة." data-en="Suggested components for a working prototype. Choices can be adapted to the budget and pole deployment design.">المكونات المقترحة لبناء نموذج أولي عملي. يمكن تعديل الاختيارات حسب الميزانية وطريقة توزيع الأعمدة.</p>
+      </div>
+
+      <div class="device-grid">
+        <article class="device reveal">
+          <div class="device-top"><span class="device-icon">▦</span><small>01 / CONTROLLER</small></div>
+          <h3>ESP32</h3>
+          <h4 data-ar="وحدة التحكم الرئيسية" data-en="Main controller">وحدة التحكم الرئيسية</h4>
+          <p data-ar="العقل الإلكتروني للمشروع. يستقبل إشارة زر الاستغاثة وقراءات الحساسات، وينفذ الأوامر لتشغيل اللمبة والجرس وإرسال التنبيه." data-en="The electronic brain. It reads the SOS button and sensors, then controls the beacon, buzzer and alert process.">العقل الإلكتروني للمشروع. يستقبل إشارة زر الاستغاثة وقراءات الحساسات، وينفذ الأوامر لتشغيل اللمبة والجرس وإرسال التنبيه.</p>
+          <span class="function"><b>ROLE</b><span data-ar="معالجة الإشارات والتحكم" data-en="Signal processing & control">معالجة الإشارات والتحكم</span></span>
+        </article>
+
+        <article class="device reveal">
+          <div class="device-top"><span class="device-icon">⌖</span><small>02 / LOCATION</small></div>
+          <h3>NEO-6M GPS</h3>
+          <h4 data-ar="وحدة تحديد الموقع" data-en="GPS location module">وحدة تحديد الموقع</h4>
+          <p data-ar="تستقبل إشارات الأقمار الصناعية وتحسب خطوط الطول ودوائر العرض لمكان العمود الذي صدر منه البلاغ." data-en="Receives satellite signals and calculates latitude and longitude for the pole that triggered the alert.">تستقبل إشارات الأقمار الصناعية وتحسب خطوط الطول ودوائر العرض لمكان العمود الذي صدر منه البلاغ.</p>
+          <span class="function"><b>ROLE</b><span data-ar="توفير إحداثيات الحادث" data-en="Incident coordinates">توفير إحداثيات الحادث</span></span>
+        </article>
+
+        <article class="device reveal">
+          <div class="device-top"><span class="device-icon">⌁</span><small>03 / WIRELESS LINK</small></div>
+          <h3>LoRa SX1278</h3>
+          <h4 data-ar="وحدة اتصال لاسلكي" data-en="Long-range radio module">وحدة اتصال لاسلكي</h4>
+          <p data-ar="ترسل إشارة زر الطوارئ من نقطة إلى وحدة استقبال أو عمود آخر. مناسبة لفكرة الربط بين وحدات متباعدة، مع مراعاة المدى والعوائق والقوانين المحلية." data-en="Carries the SOS signal from one point to a receiver or another pole. Useful for linking separated units, subject to range, obstacles and local radio regulations.">ترسل إشارة زر الطوارئ من نقطة إلى وحدة استقبال أو عمود آخر. مناسبة لفكرة الربط بين وحدات متباعدة، مع مراعاة المدى والعوائق والقوانين المحلية.</p>
+          <span class="function"><b>ROLE</b><span data-ar="نقل إشارة الاستغاثة" data-en="Transmit SOS signal">نقل إشارة الاستغاثة</span></span>
+        </article>
+
+        <article class="device reveal">
+          <div class="device-top"><span class="device-icon">▣</span><small>04 / GSM NETWORK</small></div>
+          <h3>SIM800L GSM</h3>
+          <h4 data-ar="وحدة اتصال بشبكة المحمول" data-en="Cellular communication module">وحدة اتصال بشبكة المحمول</h4>
+          <p data-ar="تستخدم شريحة SIM لإرسال رسالة SMS أو إجراء مكالمة إلى رقم محدد مسبقًا. يجب التأكد من دعم الشبكة والتغذية الكهربائية المناسبة." data-en="Uses a SIM card to send an SMS or place a call to a configured number. Network support and a suitable power supply must be verified.">تستخدم شريحة SIM لإرسال رسالة SMS أو إجراء مكالمة إلى رقم محدد مسبقًا. يجب التأكد من دعم الشبكة والتغذية الكهربائية المناسبة.</p>
+          <span class="function"><b>ROLE</b><span data-ar="إرسال بلاغ الطوارئ" data-en="Send emergency alert">إرسال بلاغ الطوارئ</span></span>
+        </article>
+
+        <article class="device reveal">
+          <div class="device-top"><span class="device-icon">●</span><small>05 / USER INPUT</small></div>
+          <h3>Waterproof SOS Button</h3>
+          <h4 data-ar="زر الاستغاثة المقاوم للماء" data-en="Weather-resistant emergency button">زر الاستغاثة المقاوم للماء</h4>
+          <p data-ar="زر كبير وواضح يسهل الضغط عليه في حالات الطوارئ. يفضل أن يكون مقاومًا للماء والغبار ومثبتًا على ارتفاع مناسب." data-en="A large, clearly marked button that is easy to press in an emergency. It should be weather-resistant and mounted at an accessible height.">زر كبير وواضح يسهل الضغط عليه في حالات الطوارئ. يفضل أن يكون مقاومًا للماء والغبار ومثبتًا على ارتفاع مناسب.</p>
+          <span class="function"><b>ROLE</b><span data-ar="بدء طلب الاستغاثة" data-en="Start SOS request">بدء طلب الاستغاثة</span></span>
+        </article>
+
+        <article class="device reveal">
+          <div class="device-top"><span class="device-icon">✧</span><small>06 / WARNING</small></div>
+          <h3>LED Beacon / Strobe</h3>
+          <h4 data-ar="لمبة تحذيرية قوية" data-en="High-visibility warning beacon">لمبة تحذيرية قوية</h4>
+          <p data-ar="تثبت أعلى العمود وتعمل عند وصول إشارة الطوارئ، لتلفت انتباه السائقين والمارة إلى وجود بلاغ أو خطر." data-en="Mounted at the top of the pole and activated by an emergency signal to alert drivers and pedestrians.">تثبت أعلى العمود وتعمل عند وصول إشارة الطوارئ، لتلفت انتباه السائقين والمارة إلى وجود بلاغ أو خطر.</p>
+          <span class="function"><b>ROLE</b><span data-ar="إظهار حالة الطوارئ" data-en="Visible emergency warning">إظهار حالة الطوارئ</span></span>
+        </article>
+
+        <article class="device reveal">
+          <div class="device-top"><span class="device-icon">♨</span><small>07 / GAS & SMOKE</small></div>
+          <h3>MQ-2 Sensor</h3>
+          <h4 data-ar="حساس الدخان والغاز" data-en="Smoke & gas sensor">حساس الدخان والغاز</h4>
+          <p data-ar="يرصد الدخان وبعض الغازات القابلة للاشتعال. يرسل قراءة إلى المتحكم، وعند تجاوز حد مضبوط يمكن تشغيل إنذار إضافي." data-en="Senses smoke and some flammable gases. It sends readings to the controller and can trigger an alert when a configured threshold is exceeded.">يرصد الدخان وبعض الغازات القابلة للاشتعال. يرسل قراءة إلى المتحكم، وعند تجاوز حد مضبوط يمكن تشغيل إنذار إضافي.</p>
+          <span class="function"><b>ROLE</b><span data-ar="رصد الدخان وبعض الغازات" data-en="Detect smoke & selected gases">رصد الدخان وبعض الغازات</span></span>
+        </article>
+
+        <article class="device reveal">
+          <div class="device-top"><span class="device-icon">♨</span><small>08 / FIRE DETECTION</small></div>
+          <h3>Flame Sensor</h3>
+          <h4 data-ar="حساس اكتشاف اللهب" data-en="Flame detection sensor">حساس اكتشاف اللهب</h4>
+          <p data-ar="يرصد الأشعة تحت الحمراء المرتبطة باللهب، ويمكن استخدامه كمؤشر أولي على وجود حريق بالقرب من العمود." data-en="Detects infrared radiation associated with flames and can provide an initial indication of a nearby fire.">يرصد الأشعة تحت الحمراء المرتبطة باللهب، ويمكن استخدامه كمؤشر أولي على وجود حريق بالقرب من العمود.</p>
+          <span class="function"><b>ROLE</b><span data-ar="اكتشاف مؤشر وجود لهب" data-en="Indicate possible flame">اكتشاف مؤشر وجود لهب</span></span>
+        </article>
+
+        <article class="device reveal">
+          <div class="device-top"><span class="device-icon">♫</span><small>09 / AUDIO ALERT</small></div>
+          <h3>Buzzer / Siren</h3>
+          <h4 data-ar="جرس أو صفارة إنذار" data-en="Audible alarm">جرس أو صفارة إنذار</h4>
+          <p data-ar="تصدر صوتًا واضحًا عند تفعيل حالة الطوارئ أو اكتشاف خطر، لتنبيه الأشخاص الموجودين بالقرب من العمود." data-en="Produces an audible warning when an emergency or hazard is detected, alerting people nearby.">تصدر صوتًا واضحًا عند تفعيل حالة الطوارئ أو اكتشاف خطر، لتنبيه الأشخاص الموجودين بالقرب من العمود.</p>
+          <span class="function"><b>ROLE</b><span data-ar="تنبيه صوتي للمحيطين" data-en="Audible local warning">تنبيه صوتي للمحيطين</span></span>
+        </article>
+
+        <article class="device reveal">
+          <div class="device-top"><span class="device-icon">ϟ</span><small>10 / POWER CONTROL</small></div>
+          <h3>Relay / MOSFET Driver</h3>
+          <h4 data-ar="دائرة تشغيل اللمبة" data-en="Beacon driver circuit">دائرة تشغيل اللمبة</h4>
+          <p data-ar="تسمح للمتحكم بتشغيل لمبة أو صفارة تحتاج تيارًا أعلى من قدرة مخارج المتحكم، مع اختيار دائرة مناسبة للحمل." data-en="Lets the controller switch a beacon or siren that needs more current than a controller pin can provide. Select a driver suited to the load.">تسمح للمتحكم بتشغيل لمبة أو صفارة تحتاج تيارًا أعلى من قدرة مخارج المتحكم، مع اختيار دائرة مناسبة للحمل.</p>
+          <span class="function"><b>ROLE</b><span data-ar="تشغيل الأحمال بأمان" data-en="Safely switch high-current loads">تشغيل الأحمال بأمان</span></span>
+        </article>
+
+        <article class="device reveal">
+          <div class="device-top"><span class="device-icon">▤</span><small>11 / POWER SUPPLY</small></div>
+          <h3>Battery + Solar Panel</h3>
+          <h4 data-ar="بطارية ولوح شمسي" data-en="Battery & solar panel">بطارية ولوح شمسي</h4>
+          <p data-ar="يوفران طاقة مستقلة نسبيًا للعمود. نحتاج منظم شحن ودائرة تنظيم جهد مناسبة لحماية البطارية والإلكترونيات." data-en="Provide a more independent power source. A charge controller and suitable voltage regulators are needed to protect the battery and electronics.">يوفران طاقة مستقلة نسبيًا للعمود. نحتاج منظم شحن ودائرة تنظيم جهد مناسبة لحماية البطارية والإلكترونيات.</p>
+          <span class="function"><b>ROLE</b><span data-ar="تغذية النظام بالطاقة" data-en="Power the system">تغذية النظام بالطاقة</span></span>
+        </article>
+
+        <article class="device reveal">
+          <div class="device-top"><span class="device-icon">▣</span><small>12 / PROTECTION</small></div>
+          <h3>Weatherproof Enclosure</h3>
+          <h4 data-ar="صندوق حماية إلكتروني" data-en="Outdoor protective enclosure">صندوق حماية إلكتروني</h4>
+          <p data-ar="صندوق مناسب للاستخدام الخارجي لحماية الدائرة من المطر والغبار والعبث، مع تثبيت آمن وتوصيلات معزولة." data-en="An outdoor-rated enclosure protects the electronics from rain, dust and tampering, with secure mounting and insulated wiring.">صندوق مناسب للاستخدام الخارجي لحماية الدائرة من المطر والغبار والعبث، مع تثبيت آمن وتوصيلات معزولة.</p>
+          <span class="function"><b>ROLE</b><span data-ar="حماية مكونات العمود" data-en="Protect system electronics">حماية مكونات العمود</span></span>
+        </article>
+      </div>
+
+      <div class="engineering-note reveal">
+        <span>!</span>
+        <p data-ar="ملاحظة مهمة: هذه قائمة مقترحة لبناء نموذج أولي. يجب حساب استهلاك الطاقة، واختيار منظمات الجهد المناسبة، واختبار مدى LoRa وتغطية GSM، ومعايرة الحساسات. حساس MQ-2 وحساس اللهب ليسا بديلًا عن أنظمة كشف الحريق المعتمدة." data-en="Engineering note: This is a suggested prototype parts list. Calculate power consumption, select suitable voltage regulators, test LoRa range and GSM coverage, and calibrate sensors. MQ-2 and flame sensors are not substitutes for certified fire detection systems.">ملاحظة مهمة: هذه قائمة مقترحة لبناء نموذج أولي. يجب حساب استهلاك الطاقة، واختيار منظمات الجهد المناسبة، واختبار مدى LoRa وتغطية GSM، ومعايرة الحساسات. حساس MQ-2 وحساس اللهب ليسا بديلًا عن أنظمة كشف الحريق المعتمدة.</p>
+      </div>
+    </section>
+
+    <section class="dark-section" id="architecture">
+      <div class="section content-section">
+        <div class="section-title reveal">
+          <div>
+            <label>04 / SYSTEM ARCHITECTURE</label>
+            <h2 data-ar="مخطط اتصال الأجهزة" data-en="How the modules connect">مخطط اتصال الأجهزة</h2>
+          </div>
+          <p data-ar="تصور مبسط لتوزيع الوظائف بين عمود الاستغاثة ووحدة التحكم والاتصال." data-en="A simplified view of the roles across the SOS pole, controller and communication modules.">تصور مبسط لتوزيع الوظائف بين عمود الاستغاثة ووحدة التحكم والاتصال.</p>
+        </div>
+
+        <div class="system-map reveal">
+          <div class="map-column">
+            <h4 data-ar="المدخلات" data-en="INPUTS">المدخلات</h4>
+            <div class="map-node">🔘 <span data-ar="زر الاستغاثة" data-en="SOS button">زر الاستغاثة</span></div>
+            <div class="map-node">♨ <span data-ar="حساس الغاز والدخان" data-en="Gas / smoke sensor">حساس الغاز والدخان</span></div>
+            <div class="map-node">♨ <span data-ar="حساس اللهب" data-en="Flame sensor">حساس اللهب</span></div>
+            <div class="map-node">⌖ <span>GPS</span></div>
+          </div>
+          <div class="map-arrow" aria-hidden="true">⟵</div>
+          <div class="map-core">
+            <div>▦</div>
+            <b>ESP32</b>
+            <small data-ar="وحدة التحكم" data-en="MAIN CONTROLLER">وحدة التحكم</small>
+          </div>
+          <div class="map-arrow" aria-hidden="true">⟶</div>
+          <div class="map-column">
+            <h4 data-ar="المخرجات" data-en="OUTPUTS">المخرجات</h4>
+            <div class="map-node">✧ <span data-ar="لمبة العمود" data-en="Pole beacon">لمبة العمود</span></div>
+            <div class="map-node">♫ <span data-ar="صفارة الإنذار" data-en="Alarm siren">صفارة الإنذار</span></div>
+            <div class="map-node">⌁ <span data-ar="وحدة LoRa" data-en="LoRa transmitter">وحدة LoRa</span></div>
+            <div class="map-node">▣ <span data-ar="وحدة GSM / SMS" data-en="GSM / SMS module">وحدة GSM / SMS</span></div>
+          </div>
+        </div>
+        <p class="diagram-caption" data-ar="مخطط وظيفي توضيحي، وليس مخطط توصيل كهربائي نهائي." data-en="Functional concept diagram, not a final electrical wiring schematic.">مخطط وظيفي توضيحي، وليس مخطط توصيل كهربائي نهائي.</p>
+      </div>
+    </section>
+
+    <section class="section content-section" id="safety">
+      <div class="section-title reveal">
+        <div>
+          <label>05 / RELIABILITY & SAFETY</label>
+          <h2 data-ar="الأمان والاعتمادية" data-en="Safety & reliability">الأمان والاعتمادية</h2>
+        </div>
+        <p data-ar="لأن المشروع مرتبط بالطوارئ، يجب أن يكون التصميم قابلًا للاختبار ويأخذ ظروف الطريق في الاعتبار." data-en="Because this project relates to emergencies, the design must be testable and account for real roadside conditions.">لأن المشروع مرتبط بالطوارئ، يجب أن يكون التصميم قابلًا للاختبار ويأخذ ظروف الطريق في الاعتبار.</p>
+      </div>
+
+      <div class="safety-grid">
+        <article class="reveal">
+          <b>01</b>
+          <h3 data-ar="تأكيد الضغط ومنع التكرار" data-en="Debounce & duplicate prevention">تأكيد الضغط ومنع التكرار</h3>
+          <p data-ar="إضافة منطق برمجي يمنع إرسال عشرات البلاغات بسبب استمرار الضغط أو اهتزاز الزر." data-en="Software logic should prevent repeated alerts caused by holding or bouncing the button.">إضافة منطق برمجي يمنع إرسال عشرات البلاغات بسبب استمرار الضغط أو اهتزاز الزر.</p>
+        </article>
+        <article class="reveal">
+          <b>02</b>
+          <h3 data-ar="فحص الاتصال والطاقة" data-en="Power & network monitoring">فحص الاتصال والطاقة</h3>
+          <p data-ar="مراقبة البطارية والشبكة وإظهار عطل النظام بدلًا من افتراض أن البلاغ وصل." data-en="Monitor battery and network status instead of assuming every alert was delivered.">مراقبة البطارية والشبكة وإظهار عطل النظام بدلًا من افتراض أن البلاغ وصل.</p>
+        </article>
+        <article class="reveal">
+          <b>03</b>
+          <h3 data-ar="تأكيد وصول البلاغ" data-en="Alert delivery confirmation">تأكيد وصول البلاغ</h3>
+          <p data-ar="إضافة رسالة تأكيد أو إعادة محاولة عند فشل الإرسال، مع تسجيل وقت البلاغ ورقم العمود." data-en="Add delivery confirmation or retry logic, and log the alert time and pole ID.">إضافة رسالة تأكيد أو إعادة محاولة عند فشل الإرسال، مع تسجيل وقت البلاغ ورقم العمود.</p>
+        </article>
+        <article class="reveal">
+          <b>04</b>
+          <h3 data-ar="حماية خارجية" data-en="Outdoor protection">حماية خارجية</h3>
+          <p data-ar="استخدام صندوق مقاوم للعوامل الجوية، وتأريض وحماية كهربائية وتثبيت آمن بواسطة مختصين." data-en="Use weather-rated enclosures, electrical protection and secure installation by qualified professionals.">استخدام صندوق مقاوم للعوامل الجوية، وتأريض وحماية كهربائية وتثبيت آمن بواسطة مختصين.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="future">
+      <div class="section future-inner reveal">
+        <div>
+          <label>06 / THE FUTURE</label>
+          <h2 data-ar="PROTECTION طريق نحو استجابة أسرع." data-en="PROTECTION. A faster path to response.">PROTECTION طريق نحو استجابة أسرع.</h2>
+          <p data-ar="يمكن تطوير المشروع مستقبلًا بربط جميع الأعمدة بلوحة تحكم مركزية تعرض مواقع البلاغات على خريطة، وتحفظ سجل الحوادث، وتوضح حالة كل جهاز وبطاريته واتصاله." data-en="Future development could connect all poles to a central dashboard with incident locations on a map, an event log, and live device, battery and network status.">يمكن تطوير المشروع مستقبلًا بربط جميع الأعمدة بلوحة تحكم مركزية تعرض مواقع البلاغات على خريطة، وتحفظ سجل الحوادث، وتوضح حالة كل جهاز وبطاريته واتصاله.</p>
+        </div>
+        <div class="future-logo">
+          <div>ENG</div>
+          <b>PROTECTION</b>
+          <small>SMART ROAD EMERGENCY SYSTEM</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="section web-cta-section">
+      <div class="web-cta-card reveal">
+        <div class="web-cta-content">
+          <span class="web-cta-badge" data-ar="تصميم وبرمجة المواقع" data-en="WEB DEVELOPMENT STUDIO">تصميم وبرمجة المواقع</span>
+          <h2 data-ar="عايز موقع احترافي لمشروعك أو شركتك؟" data-en="Want a professional website for your project or business?">عايز موقع احترافي لمشروعك أو شركتك؟</h2>
+          <p data-ar="صمّم موقعك الإلكتروني بشكل عصري وسريع ومتجاوب مع جميع الشاشات عبر منصة إنشاء المواقع الخاصة بـ ENG.ADHAM MOHAMED." data-en="Build a modern, fast, and responsive website for your project through ENG.ADHAM MOHAMED's web creation platform.">صمّم موقعك الإلكتروني بشكل عصري وسريع ومتجاوب مع جميع الشاشات عبر منصة إنشاء المواقع الخاصة بـ ENG.ADHAM MOHAMED.</p>
+        </div>
+        <a class="btn primary web-cta-btn" href="https://technological-adham.vercel.app/" target="_blank" rel="noopener noreferrer">
+          <span data-ar="إنشاء موقعك الآن" data-en="Create Your Website">إنشاء موقعك الآن</span>
+          <b>↗</b>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="section footer-inner">
+      <a class="logo" href="#home">
+        <img class="logo-icon" src="1.png" alt="PROTECTION Logo">
+        <span>PROTECTION<small>SMART ROAD EMERGENCY SYSTEM</small></span>
+      </a>
+      <p data-ar="مشروع تقني مقترح لدعم سرعة الإبلاغ عن حوادث الطرق." data-en="A proposed technology project to support faster road accident reporting.">مشروع تقني مقترح لدعم سرعة الإبلاغ عن حوادث الطرق.</p>
+      <div class="footer-meta">
+        <a class="footer-web-link" href="https://technological-adham.vercel.app/" target="_blank" rel="noopener noreferrer" data-ar="لإنشاء المواقع الإلكترونية ↗" data-en="Web Creation Studio ↗">لإنشاء المواقع الإلكترونية ↗</a>
+        <span>© 2026 ENG.ADHAM MOHAMED</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
